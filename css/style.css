@@ -4,14 +4,16 @@
 }
 
 :root {
-    --global-max-width: 1200px;
-    --global-font-family: 'JustMeAgainDownHere';
-    --global-font-color: #000000;
-    --desktop-heading-1-font-size: 65px;
-    --desktop-heading-2-font-size: 45px;
-    --desktop-heading-3-font-size: 20px;
-    --desktop-nav-font-size: 40px;
-    --desktop-footer-size: 30px;
+    --global-max-width: 1512px;
+    --global-font-family: 'JustMeAgainDownHere';    /* Schriftfont der Webseite */
+    --global-font-color: #000000;                   /* Schriftfarbe */
+    --global-field-color: #E0E0E0;                  /* Grau der Kontaktfelder */
+    --bubble-color: #FFEE8C;                        /* Sprechblase */
+    --desktop-heading-1-font-size: 64px;            /* Titel allgemein */
+    --desktop-text-font-size: 40px;                 /* Fliesstext und Eingabefelder */
+    --desktop-label-font-size: 48px;                /* Kontaktbox: Vorname, Nachname usw. */
+    --desktop-nav-font-size: 40px;                  /* Navigation */
+    --desktop-footer-size: 30px;                    /* Fusszeile allgemein */
 }
 
 * {
@@ -20,13 +22,23 @@
     box-sizing: border-box;
 }
 
+/*  Grundeinstellungen  */
+
+body {
+    font-family: var(--global-font-family);
+    min-height: 100vh;                  /* mindestens so hoch wie das Fenster */
+    display: flex;
+    flex-direction: column;             /* Header, Main, Footer untereinander */
+}
+
+/*  Navigation  */
+
 .hauptnav {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     max-width: var(--global-max-width);
     margin: 0 auto;
-    font-family: var(--global-font-family);
     font-size: var(--desktop-nav-font-size);
     padding: 30px 20px;
 }
@@ -38,15 +50,8 @@
 
 .hauptnav img {
     justify-self: end;
-}
-
-.card-wrapper {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 115px));
-    gap: 20px;
-    justify-content: center;
-    justify-items: center;
-    width: 100%;
+    width: 60px;                        /* Grösse aus Figma */
+    height: auto;                       /* Seitenverhältnis bleibt */
 }
 
 ul {
@@ -57,68 +62,161 @@ ul {
     gap: 60px;
 }
 
+/*  Hauptbereich  */
+
 main {
-    min-height: calc(100vh - 128px - 85px);
+    flex: 1;                            /* füllt den Platz zwischen Header und Footer */
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    font-family: var(--global-font-family);
+    justify-content: flex-start;        /* Inhalt beginnt oben */
     width: 100%;
     max-width: var(--global-max-width);
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 20px 20px 0;               /* oben 20px Abstand zur Navigation */
 }
+
+/*  Überschriften  */
 
 h1 {
-    font-family: var(--global-font-family);
-    padding: 20px;
+    padding: 0 0 20px;                  /* nur unten 20px Abstand */
     font-size: var(--desktop-heading-1-font-size);
+    font-weight: normal;                /* kein künstlicher Fettdruck */
 }
 
-h2 {
-    font-family: var(--global-font-family);
-    padding: 20px;
-    font-size: var(--desktop-heading-2-font-size);
+/*  Startseite  */
+
+.startseite {
+    justify-content: flex-start;        /* oben statt zentriert */
+    max-width: none;                    /* volle Breite wie in Figma */
+    padding: 110px 50px 0;              /* oben 110px, links/rechts 50px */
 }
 
-h3 {
-    font-family: var(--global-font-family);
+.card-wrapper {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));   /* 7 gleich breite Spalten */
+    gap: 78px 0;                                        /* 78px zwischen Reihen, 0 zwischen Spalten */
+    align-items: center;
+    width: 100%;
+}
+
+/* Tassen-Box: 219px hoch wie in Figma */
+.card {
+    position: relative;                 /* Bezugspunkt für die Sprechblase */
+    height: 219px;
+    display: flex;
+    align-items: center;                /* Tasse vertikal mittig in der Box */
+    justify-content: center;            /* Tasse horizontal mittig */
+}
+
+/* Tassenbild */
+.card img {
+    width: 100%;
+    max-width: 200px;                   /* höchstens 200px wie in Figma */
+    height: auto;                       /* Seitenverhältnis bleibt */
+    display: block;                     /* kein Abstand unter dem Bild */
+    transition: transform 0.2s ease-out;    /* 200ms Ease out wie in Figma */
+}
+
+/* Beim Hovern: Tasse rutscht nach unten */
+.card:hover img {
+    transform: translateY(70px);
+}
+
+/* Sprechblase: normal unsichtbar */
+.bubble {
+    position: absolute;
+    bottom: 172px;                      /* Unterkante fix, Blase wächst nach oben */
+    left: 50%;
+    transform: translateX(-50%);        /* horizontal mittig */
+    width: 252px;
     padding: 20px;
-    font-size: var(--desktop-heading-3-font-size);
+    background-color: var(--bubble-color);
+    border-radius: 10px;
+    font-size: var(--desktop-text-font-size);
+    line-height: 1.1;                   /* 40px × 1.1 ≈ 45px pro Zeile */
     text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease-out, visibility 0.2s ease-out;
+    z-index: 10;                        /* liegt über den anderen Tassen */
 }
+
+/* Dreieck unten an der Blase */
+.bubble::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 17px solid transparent;
+    border-right: 17px solid transparent;
+    border-top: 24px solid var(--bubble-color);
+}
+
+/* Beim Hovern: Blase sichtbar */
+.card:hover .bubble {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* «Take a sip!» unten rechts */
+.take-a-sip {
+    align-self: flex-end;
+    margin-top: 17px;
+    margin-right: 24px;
+    margin-bottom: 90px;
+    font-size: var(--desktop-heading-1-font-size);
+    line-height: 69px;
+}
+
+/*  Über mich  */
+
+.about {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 82px;
+    width: 100%;
+    padding: clamp(40px, 12vh, 118px) 0 clamp(40px, 16vh, 162px);
+}
+
+.about-bild {
+    width: 335px;                       /* Breite aus Figma */
+    height: auto;
+    flex-shrink: 0;                     /* Bild wird nicht zusammengedrückt */
+}
+
+.about-text {
+    max-width: 819px;
+    margin-top: 28px;                   /* Titel 28px unter Bild-Oberkante */
+}
+
+.about-text h1 {
+    padding: 0;
+    line-height: 1.5;                   /* 64px × 1.5 = 96px wie in Figma */
+}
+
+.about-text p {
+    font-size: var(--desktop-text-font-size);
+    line-height: 1.6;                   /* 40px × 1.6 = 64px pro Zeile */
+    text-align: justify;                /* Blocksatz */
+}
+
+/*  Kontaktformular  */
 
 form {
     display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 8px 30px;
+    grid-template-columns: auto minmax(0, 601px);
+    justify-content: center;
+    gap: 10px 30px;
     width: 100%;
-    max-width: 900px;
-    font-family: var(--global-font-family);
-    font-size: 1.5rem;
+    font-size: var(--desktop-label-font-size);
 }
 
 form label {
     align-self: center;
-}
-
-form input[type="text"],
-form input[type="email"],
-form textarea {
-    width: 100%;
-    height: 55px;
-    padding: 0 15px;
-    border: none;
-    background-color: #E0E0E0;
-    font-family: var(--global-font-family);
-    font-size: 1.25rem;
-}
-
-form textarea {
-    height: 130px;
-    padding: 15px;
-    resize: none;
+    line-height: 1;
 }
 
 label[for="nachricht"] {
@@ -129,23 +227,104 @@ label[for="agb"] {
     margin-top: 40px;
 }
 
-form input[type="checkbox"] {
-    margin-top: 40px;
-    width: 30px;
-    height: 30px;
-    justify-self: start;
+/* Eingabefelder: 601 x 67 */
+form input[type="text"],
+form input[type="email"],
+form textarea {
+    width: 100%;
+    height: 67px;
+    padding: 0 15px;
+    border: none;
+    background-color: var(--global-field-color);
+    font-family: var(--global-font-family);
+    font-size: var(--desktop-text-font-size);
 }
 
-form input[type="submit"] {
-    grid-column: 2;
-    justify-self: start;
-    margin-top: 20px;
-    font-family: var(--global-font-family);
-    font-size: 1.25rem;
+/* Nachrichtenfeld: 601 x 156 */
+form textarea {
+    height: 156px;
+    padding: 15px;
+    resize: none;
 }
+
+/* AGB-Checkbox: 37 x 41 */
+form input[type="checkbox"] {
+    appearance: none;                   /* Browser-Design aus */
+    margin-top: 40px;
+    width: 37px;
+    height: 41px;
+    justify-self: start;
+    align-self: center;
+    background-color: var(--global-field-color);
+    cursor: pointer;
+    display: grid;                      /* für das X */
+    place-items: center;                /* X mittig */
+    font-family: var(--global-font-family);
+    font-size: 30px;                    /* Grösse vom X */
+}
+
+/* Checkbox angehakt: schwarzes X */
+form input[type="checkbox"]:checked::after {
+    content: "X";
+    color: var(--global-font-color);
+    transform: translateY(-4px);        /* X etwas nach oben */
+}
+
+/* Button: 385 x 72 */
+form input[type="submit"] {
+    grid-column: 1 / -1;                /* über beide Spalten */
+    justify-self: center;
+    width: 385px;
+    height: 72px;
+    margin-top: 40px;
+    border: none;
+    background-color: var(--global-field-color);
+    font-family: var(--global-font-family);
+    font-size: var(--desktop-label-font-size);
+    cursor: pointer;
+}
+
+form input[type="submit"]:hover {
+    background-color: #CCCCCC;
+}
+
+/*  Impressum  */
+
+.impressum {
+    max-width: 1265px;                  /* Breite aus Figma */
+    padding: 0 0 40px;                  /* oben kein Abstand, unten 40px */
+    text-align: center;
+}
+
+.impressum section {
+    margin-top: 64px;                   /* eine Leerzeile (40px × 1.6) */
+}
+
+.impressum h2 {
+    font-size: var(--desktop-text-font-size);
+    font-weight: normal;
+    text-decoration: underline;
+}
+
+.impressum p,
+.impressum address {
+    font-size: var(--desktop-text-font-size);
+    line-height: 1.6;
+}
+
+.impressum address {
+    font-style: normal;                 /* address ist sonst kursiv */
+}
+
+.impressum a {
+    color: var(--global-font-color);
+    text-decoration: none;
+}
+
+/*  Footer  */
 
 footer {
     padding: 20px;
-    font-family: var(--global-font-family);
     font-size: var(--desktop-footer-size);
+    width: 100%;
 }
