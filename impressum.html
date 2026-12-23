@@ -2,65 +2,74 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impressum</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme-toggle.js"></script>
 </head>
 <body>
-    <header>
-        <nav class="hauptnav">
-            <div></div>
-                <ul class="navigation">
-                <li> <a href="index.html">Home</a> </li>
-                <li> <a href="about-me.html">Über mich</a> </li>
-                <li> <a href="contact.html">Kontakt</a> </li>
-                <li> <a href="impressum.html">Impressum</a> </li>
-                </ul>
-        <img src="img/lightmodesymbol.png" alt="Light Mode Symbol">
-    </nav>
-    </header>
 
-    <main>
-        <article class="impressum">
-            <h1>The Boring Stuff</h1>
-            <p class="impressum-intro">Diese Website entstand im Rahmen des Studiums Multimedia Production an der FHGR.</p>
-
-            <section>
-                <h2>Verantwortliche Instanz</h2>
-                <address>
-                    Abynaya W.<br>
-                    Limmatstrasse 21<br>
-                    8005 Zürich<br>
-                    Schweiz<br>
-                    E-Mail: <a href="mailto:Abynaya.Wijayasekar@students.fhgr.ch">Abynaya.Wijayasekar@students.fhgr.ch</a>
-                </address>
-            </section>
-
-            <section>
-                <h2>Vertretungsberechtigte Person</h2>
-                <p>Abynaya W.</p>
-            </section>
-
-            <section>
-                <h2>Haftungsausschluss</h2>
-                <p>Die Verfasserin übernimmt keine Gewähr für die Richtigkeit, Genauigkeit, Aktualität, Zuverlässigkeit und Vollständigkeit der Informationen auf dieser Website. Haftungsansprüche gegen die Verfasserin wegen Schäden materieller oder immaterieller Art, die durch den Zugriff auf die veröffentlichten Informationen, deren Nutzung oder Nichtnutzung, durch Missbrauch der Verbindung oder durch technische Störungen entstanden sind, werden ausgeschlossen.</p>
-            </section>
-
-            <section>
-                <h2>Haftung für Inhalte und Links</h2>
-                <p>Verweise und Links auf Websites Dritter liegen ausserhalb des Verantwortungsbereichs der Verfasserin. Eine Haftung für solche Websites wird abgelehnt. Der Zugang zu diesen Websites und deren Nutzung erfolgen auf eigene Gefahr der Nutzerin oder des Nutzers.</p>
-            </section>
-
-            <section>
-                <h2>Urheberrecht und Bildnachweis</h2>
-                <p>Die Texte auf dieser Website stammen von Abynaya W.. Die Bilder wurden mit Hilfe von künstlicher Intelligenz erstellt und bearbeitet. Als Inspiration dienten Bilder von der Plattform Pinterest. Die Rechte an den Originalbildern liegen nicht bei der Verfasserin, sondern bei den jeweiligen Urheberinnen und Urhebern. Sollte eine Urheberin oder ein Urheber mit der Verwendung eines Bildes nicht einverstanden sein, wird um eine kurze Mitteilung per E-Mail gebeten. Das betreffende Bild wird danach umgehend entfernt.</p>
-            </section>
-        </article>
-    </main>
-
-    <footer>
-        <div>
-            <p> ©2026 Abynaya</p>
+<header>
+    <nav class="hauptnav">
+        <!-- Checkbox merkt sich, ob das Handy-Menü offen ist -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Menü öffnen">
+        <div class="menu-box">
+            <label for="menu-toggle" class="menu-knopf">
+                <img src="img/hamburgermenu.webp" alt="Menü">
+            </label>
         </div>
-    </footer>
+        <ul class="navigation">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about-me.html">Über mich</a></li>
+            <li><a href="contact.html">Kontakt</a></li>
+            <li><a href="impressum.html">Impressum</a></li>
+        </ul>
+        <!-- Button für Dark und Light Mode -->
+        <img id="toggle-theme" src="img/lightmodesymbol.webp" alt="Zwischen hell und dunkel wechseln">
+    </nav>
+</header>
+
+<main class="impressum-seite">
+    <article class="impressum">
+        <h1>The Boring Stuff</h1>
+        <p>Diese Website entstand im Rahmen des Studiums Multimedia Production an der FHGR.</p>
+
+        <section>
+            <h2>Verantwortliche Instanz</h2>
+            <address>
+                Abynaya W.<br>
+                Limmatstrasse 21<br>
+                8005 Zürich<br>
+                Schweiz<br>
+                E-Mail: <a href="mailto:Abynaya.Wijayasekar@students.fhgr.ch">Abynaya.Wijayasekar@students.fhgr.ch</a>
+            </address>
+        </section>
+
+        <section>
+            <h2>Vertretungsberechtigte Person</h2>
+            <p>Abynaya W.</p>
+        </section>
+
+        <section>
+            <h2>Haftungsausschluss</h2>
+            <p>Die Verfasserin übernimmt keine Gewähr für die Richtigkeit, Genauigkeit, Aktualität, Zuverlässigkeit und Vollständigkeit der Informationen auf dieser Website. Haftungsansprüche gegen die Verfasserin wegen Schäden materieller oder immaterieller Art, die durch den Zugriff auf die veröffentlichten Informationen, deren Nutzung oder Nichtnutzung, durch Missbrauch der Verbindung oder durch technische Störungen entstanden sind, werden ausgeschlossen.</p>
+        </section>
+
+        <section>
+            <h2>Haftung für Inhalte und Links</h2>
+            <p>Verweise und Links auf Websites Dritter liegen ausserhalb des Verantwortungsbereichs der Verfasserin. Eine Haftung für solche Websites wird abgelehnt. Der Zugang zu diesen Websites und deren Nutzung erfolgen auf eigene Gefahr der Nutzerin oder des Nutzers.</p>
+        </section>
+
+        <section>
+            <h2>Urheberrecht und Bildnachweis</h2>
+            <p>Die Texte auf dieser Website stammen von Abynaya W. Die Bilder wurden mit Hilfe von künstlicher Intelligenz erstellt und bearbeitet. Als Inspiration dienten Bilder von der Plattform Pinterest. Die Rechte an den Originalbildern liegen nicht bei der Verfasserin, sondern bei den jeweiligen Urheberinnen und Urhebern. Sollte eine Urheberin oder ein Urheber mit der Verwendung eines Bildes nicht einverstanden sein, wird um eine kurze Mitteilung per E-Mail gebeten. Das betreffende Bild wird danach umgehend entfernt.</p>
+        </section>
+    </article>
+</main>
+
+<footer>
+    <p>© 2026 Abynaya</p>
+</footer>
+
 </body>
 </html>

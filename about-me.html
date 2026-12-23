@@ -2,41 +2,49 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Über mich</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme-toggle.js"></script>
 </head>
 <body>
-    <header>
-        <nav class="hauptnav">
-            <div></div>
-                <ul class="navigation">
-                <li> <a href="index.html">Home</a> </li>
-                <li> <a href="about-me.html">Über mich</a> </li>
-                <li> <a href="contact.html">Kontakt</a> </li>
-                <li> <a href="impressum.html">Impressum</a> </li>
-                </ul>
-                <img src="img/lightmodesymbol.png" alt="Light Mode Symbol">
-        </nav>
-    </header>
 
-    <main>
-        <section class="about">
-            <img class="about-bild" src="img/me.png" alt="Polaroid-Foto">
-            <div class="about-text">
-                <h1>Me, Myself &amp; I</h1>
-                <p>Hi! Ich heisse Abynaya. Ich studiere Multimedia Production und liebe es,
-                    Ideen mit Bild, Ton und Bewegung lebendig werden zu lassen. In meiner
-                    Freizeit tanze ich sehr gerne. Musik begleitet mich überall und Kunst
-                    inspiriert mich immer wieder. Cool, dass du vorbeischaust!</p>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div>
-            <p> ©2026 Abynaya</p>
+<header>
+    <nav class="hauptnav">
+        <!-- Checkbox merkt sich, ob das Handy-Menü offen ist -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Menü öffnen">
+        <div class="menu-box">
+            <label for="menu-toggle" class="menu-knopf">
+                <img src="img/hamburgermenu.webp" alt="Menü">
+            </label>
         </div>
-    </footer>
+        <ul class="navigation">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about-me.html">Über mich</a></li>
+            <li><a href="contact.html">Kontakt</a></li>
+            <li><a href="impressum.html">Impressum</a></li>
+        </ul>
+        <!-- Button für Dark und Light Mode -->
+        <img id="toggle-theme" src="img/lightmodesymbol.webp" alt="Zwischen hell und dunkel wechseln">
+    </nav>
+</header>
+
+<main>
+    <section class="about">
+        <img class="about-bild" src="img/me.webp" alt="Polaroid-Foto von Abynaya mit einer Tasse vor dem Gesicht">
+        <div class="about-text">
+            <h1>Me, Myself &amp; I</h1>
+            <p>Hi! Ich heisse Abynaya. Ich studiere Multimedia Production und liebe es,
+                Ideen mit Bild, Ton und Bewegung lebendig werden zu lassen. In meiner
+                Freizeit tanze ich sehr gerne. Musik begleitet mich überall und Kunst
+                inspiriert mich immer wieder. Cool, dass du vorbeischaust!</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Abynaya</p>
+</footer>
 
 </body>
 </html>

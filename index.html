@@ -1,105 +1,127 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
     <title>Tasse</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme-toggle.js"></script>
 </head>
 <body>
 
 <header>
     <nav class="hauptnav">
-        <div></div>
+        <!-- Checkbox merkt sich, ob das Handy-Menü offen ist -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Menü öffnen">
+        <div class="menu-box">
+            <label for="menu-toggle" class="menu-knopf">
+                <img src="img/hamburgermenu.webp" alt="Menü">
+            </label>
+        </div>
         <ul class="navigation">
-            <li> <a href="index.html">Home</a> </li>
-            <li> <a href="about-me.html">Über mich</a> </li>
-            <li> <a href="contact.html">Kontakt</a> </li>
-            <li> <a href="impressum.html">Impressum</a> </li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about-me.html">Über mich</a></li>
+            <li><a href="contact.html">Kontakt</a></li>
+            <li><a href="impressum.html">Impressum</a></li>
         </ul>
-        <img src="img/lightmodesymbol.png" alt="Light Mode Symbol">
+        <!-- Button für Dark und Light Mode -->
+        <img id="toggle-theme" src="img/lightmodesymbol.webp" alt="Zwischen hell und dunkel wechseln">
     </nav>
 </header>
 
-    <main class="startseite">
+<main class="startseite">
+    <!-- Checkbox in jeder Tasse: öffnet auf dem Handy das Post-it -->
     <div class="card-wrapper">
         <figure class="card">
+            <input type="checkbox" class="card-toggle" aria-label="Spruch anzeigen">
+            <img src="img/smiley.webp" alt="Gelbe Tasse mit Smiley-Gesicht">
             <figcaption class="bubble">Das Positive sehen, that's the key to life!</figcaption>
-            <img src="img/smiley.png" alt="Gelbe Tasse mit Smiley-Gesicht">
         </figure>
 
         <figure class="card">
+            <input type="checkbox" class="card-toggle" aria-label="Spruch anzeigen">
+            <img src="img/mond.webp" alt="Blaue Tasse mit Sternen und Mond-Henkel">
             <figcaption class="bubble">Ich bin ein Nachtmensch!</figcaption>
-            <img src="img/mond.png" alt="Blaue Tasse mit Sternen und Mond-Henkel">
         </figure>
 
         <figure class="card">
+            <input type="checkbox" class="card-toggle" aria-label="Spruch anzeigen">
+            <img src="img/disco.webp" alt="Weisse Tasse mit goldener Discokugel">
             <figcaption class="bubble">Ich liebe es zu tanzen!</figcaption>
-            <img src="img/disco.png" alt="Weisse Tasse mit goldener Discokugel">
         </figure>
 
         <figure class="card">
+            <input type="checkbox" class="card-toggle" aria-label="Spruch anzeigen">
+            <img src="img/moi.webp" alt="Braune Tasse mit Mädchengesicht und schwarzen Haaren">
             <figcaption class="bubble">Das bin ich! lol</figcaption>
-            <img src="img/moi.png" alt="Braune Tasse mit Mädchengesicht und schwarzen Haaren">
         </figure>
 
         <figure class="card">
+            <input type="checkbox" class="card-toggle" aria-label="Spruch anzeigen">
+            <img src="img/donut.webp" alt="Tasse in Form von drei gestapelten Donuts">
             <figcaption class="bubble">Süsses geht bei mir (fast) immer!</figcaption>
-            <img src="img/donut.png" alt="Tasse in Form von drei gestapelten Donuts">
         </figure>
 
         <figure class="card">
+            <input type="checkbox" class="card-toggle" aria-label="Spruch anzeigen">
+            <img src="img/quote.webp" alt="Beige Tasse mit der Aufschrift enjoy the little things">
             <figcaption class="bubble">Die kleinen Dinge im Leben machen den Unterschied!</figcaption>
-            <img src="img/quote.png" alt="Beige Tasse mit der Aufschrift enjoy the little things">
         </figure>
 
         <figure class="card">
+            <input type="checkbox" class="card-toggle" aria-label="Spruch anzeigen">
+            <img src="img/spider.webp" alt="Rote Tasse mit Spinnennetz-Maske">
             <figcaption class="bubble">Mein Lieblingssuperheld!</figcaption>
-            <img src="img/spider.png" alt="Rote Tasse mit Spinnennetz-Maske">
         </figure>
 
         <figure class="card">
+            <input type="checkbox" class="card-toggle" aria-label="Spruch anzeigen">
+            <img src="img/alien.webp" alt="Grüne Tasse mit Alien-Gesicht">
             <figcaption class="bubble">Irgendwo da draussen sind sie!</figcaption>
-            <img src="img/alien.png" alt="Grüne Tasse mit Alien-Gesicht">
         </figure>
 
         <figure class="card">
+            <input type="checkbox" class="card-toggle" aria-label="Spruch anzeigen">
+            <img src="img/india.webp" alt="Tasse aus Terrakotta mit eingeritztem Muster">
             <figcaption class="bubble">Indien, my roots!</figcaption>
-            <img src="img/india.png" alt="Tasse aus Terrakotta mit eingeritztem Muster">
         </figure>
 
         <figure class="card">
+            <input type="checkbox" class="card-toggle" aria-label="Spruch anzeigen">
+            <img src="img/eight.webp" alt="Schwarze Tasse im Look einer Billardkugel mit der Zahl 8">
             <figcaption class="bubble">Meine Lieblingszahl!</figcaption>
-            <img src="img/eight.png" alt="Schwarze Tasse im Look einer Billardkugel mit der Zahl 8">
         </figure>
 
         <figure class="card">
+            <input type="checkbox" class="card-toggle" aria-label="Spruch anzeigen">
+            <img src="img/kokos.webp" alt="Tasse in Form einer halben Kokosnuss">
             <figcaption class="bubble">Ich bin kokosverrückt!</figcaption>
-            <img src="img/kokos.png" alt="Tasse in Form einer halben Kokosnuss">
         </figure>
 
         <figure class="card">
+            <input type="checkbox" class="card-toggle" aria-label="Spruch anzeigen">
+            <img src="img/hellokitty.webp" alt="Weisse Tasse mit Katzengesicht und rosa Schleife">
             <figcaption class="bubble">Nostalgie!</figcaption>
-            <img src="img/hellokitty.png" alt="Weisse Tasse mit Katzengesicht und rosa Schleife">
         </figure>
 
         <figure class="card">
+            <input type="checkbox" class="card-toggle" aria-label="Spruch anzeigen">
+            <img src="img/ny.webp" alt="Bemalte Tasse mit der Skyline von New York und gelbem Taxi">
             <figcaption class="bubble">Ich möchte mal nach NY reisen!</figcaption>
-            <img src="img/ny.png" alt="Bemalte Tasse mit der Skyline von New York und gelbem Taxi">
         </figure>
 
         <figure class="card">
+            <input type="checkbox" class="card-toggle" aria-label="Spruch anzeigen">
+            <img src="img/monet.webp" alt="Tasse bemalt im Stil eines Monet-Gemäldes">
             <figcaption class="bubble">Ich mag Kunst! Monet is my fav!!</figcaption>
-            <img src="img/monet.png" alt="Tasse bemalt im Stil eines Monet-Gemäldes">
         </figure>
     </div>
-    <p class="take-a-sip">Take a sip!</p>
+
+    <h1 class="take-a-sip">Take a sip!</h1>
 </main>
 
 <footer>
-    <div>
-        <p>© 2026 Abynaya</p>
-    </div>
+    <p>© 2026 Abynaya</p>
 </footer>
 
 </body>
