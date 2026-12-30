@@ -46,6 +46,17 @@ body {
     -webkit-tap-highlight-color: transparent;   /* kein grauer Schimmer beim Tippen */
 }
 
+/* Rahmen bei Tastaturbedienung */
+:focus-visible {
+    outline: 2px solid var(--global-font-color);
+    outline-offset: 10px;                   /* Abstand oben, unten, links, rechts */
+}
+
+/* Kontaktfelder stehen eng untereinander, darum weniger Abstand */
+.kontakt :focus-visible {
+    outline-offset: 2px;
+}
+
 /*  Dark Mode  */
 
 /* Das Script setzt data-theme="dark" am body, dann gelten diese Farben */
@@ -61,7 +72,14 @@ body[data-theme="dark"] .hauptnav img {
 
 /* Sonne ist der Button */
 #toggle-theme {
+    justify-self: end;                      /* ganz rechts */
+    border: none;                           /* Browser-Design aus */
+    background: none;
     cursor: pointer;
+}
+
+#toggle-theme img {
+    display: block;                         /* kein Abstand unter dem Bild */
 }
 
 /*  Navigation  */
@@ -88,8 +106,14 @@ body[data-theme="dark"] .hauptnav img {
     text-decoration: none;
 }
 
+/* Aktive Seite: im Menü unterstrichen */
+.hauptnav a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-skip-ink: none;         /* Linie ohne Lücken */
+    text-decoration-thickness: 2px;         /* feinere Linie */
+}
+
 .hauptnav img {
-    justify-self: end;
     width: 60px;                            /* Grösse aus Figma */
 }
 
@@ -330,6 +354,8 @@ h1 {
     font-size: var(--desktop-text-font-size);
     font-weight: normal;                    /* h2 ist sonst fett */
     text-decoration: underline;
+    text-decoration-skip-ink: none;         /* Linie ohne Lücken */
+    text-decoration-thickness: 2px;         /* feinere Linie */
 }
 
 .impressum p,
@@ -456,6 +482,14 @@ footer {
     }
 }
 
+/*  Responsive: schmales Tablet, mehr Platz für das Menü  */
+
+@media (max-width: 700px) {
+    .hauptnav {
+        grid-template-columns: auto 1fr auto;   /* links kein leerer Platz mehr */
+    }
+}
+
 /*  Responsive: Handy  */
 
 @media (max-width: 600px) {
@@ -498,7 +532,8 @@ footer {
     }
 
     .menu-toggle:focus-visible ~ .menu-box {
-        outline: 2px solid var(--global-font-color);    /* Rahmen bei Tastaturbedienung */
+        outline: 2px solid var(--global-font-color);    /* Rahmen um den Hamburger */
+        outline-offset: 10px;
     }
 
     /* Menü: zu */
@@ -561,10 +596,6 @@ footer {
         max-width: var(--card-size);
         height: var(--card-size);
         object-fit: contain;                /* Tasse wird nicht verzerrt */
-    }
-
-    .donut img {
-        scale: none;                        /* auf dem Handy nicht gespiegelt */
     }
 
     /* Post-it */

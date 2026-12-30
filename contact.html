@@ -21,11 +21,11 @@
         <ul class="navigation">
             <li><a href="index.html">Home</a></li>
             <li><a href="about-me.html">Über mich</a></li>
-            <li><a href="contact.html">Kontakt</a></li>
+            <li><a href="contact.html" aria-current="page">Kontakt</a></li>
             <li><a href="impressum.html">Impressum</a></li>
         </ul>
         <!-- Button für Dark und Light Mode -->
-        <img id="toggle-theme" src="img/lightmodesymbol.webp" alt="Zwischen hell und dunkel wechseln">
+        <button type="button" id="toggle-theme" aria-label="Zwischen hell und dunkel wechseln"><img src="img/lightmodesymbol.webp" alt=""></button>
     </nav>
 </header>
 
@@ -44,7 +44,7 @@
         <label for="nachricht">Deine Nachricht an mich:</label>
         <textarea name="nachricht" id="nachricht" required placeholder="Hallihalo …"></textarea>
 
-        <label for="agb">Ich akzeptiere die AGB's</label>
+        <label for="agb">Ich akzeptiere die AGB</label>
         <input type="checkbox" name="agb" id="agb" required>
 
         <input type="submit" value="Kontakt aufnehmen!">
